@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#263b2d">
+
+  <title>Боркош & Канымая | Тойго чакыруу</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+    :root {
+      --green: #263b2d;
+      --green-light: #354c3a;
+      --burgundy: #713b45;
+      --cream: #f7f2e9;
+      --gold: #c8ad78;
+      --text: #302d27;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    /* Общие стили */
+
+    .section {
+      padding: 75px 20px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(35px, 8vw, 55px);
+      font-weight: 500;
+      line-height: 1.1;
+      margin-bottom: 25px;
+    }
+
+    .ornament {
+      color: var(--gold);
+      font-size: 22px;
+      margin: 25px 0;
+    }
+
+    /* Конверт */
+
+    .envelope-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse at center, #405440 0%, #263b2d 65%, #17251c 100%);
+      padding: 25px;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+
+    .envelope-screen.closed {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-top {
+      color: #e7dbc4;
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .envelope-top .small {
+      font-size: 10px;
+      letter-spacing: 4px;
+      margin-bottom: 16px;
+    }
+
+    .envelope-top h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(35px, 9vw, 53px);
+      font-weight: 500;
+    }
+
+    .envelope-top .heart {
+      color: var(--gold);
+      margin-top: 12px;
+      font-size: 20px;
+    }
+
+    .envelope {
+      position: relative;
+      width: min(340px, 90vw);
+      height: 225px;
+      perspective: 1000px;
+      margin-bottom: 35px;
+      filter: drop-shadow(0 20px 25px #0005);
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: #e6ddcd;
+      border-radius: 4px;
+    }
+
+    .envelope-letter {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 10px;
+      height: 85%;
+      background: #fbf7ef;
+      color: var(--green);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      transition: transform 1s ease;
+      z-index: 1;
+      padding: 15px;
+    }
+
+    .envelope-letter .letter-small {
+      font-size: 9px;
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+    }
+
+    .envelope-letter .letter-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+    }
+
+    .envelope-letter .letter-heart {
+      color: var(--burgundy);
+      margin: 12px 0;
+    }
+
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      background: #d7c9b0;
+      clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+      z-index: 2;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      inset: 0;
+      background: #eee4d3;
+      clip-path: polygon(0 0, 100% 0, 50% 58%);
+      transform-origin: top;
+      transition: transform 1s ease;
+      z-index: 3;
+    }
+
+    .envelope-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -10%);
+      width: 47px;
+      height: 47px;
+      background: var(--burgundy);
+      border: 1px solid #a57e66;
+      border-radius: 50%;
+      color: #f7e9cf;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      z-index: 4;
+    }
+
+    .envelope.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+
+    .envelope.open .envelope-letter {
+      transform: translateY(-85px);
+    }
+
+    .open-button {
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: #f7f0e3;
+      padding: 16px 30px;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      transition: background .3s ease;
+    }
+
+    .open-button:hover {
+      background: #ffffff18;
+    }
+
+    .envelope-hint {
+      color: #d8cbb7;
+      font-size: 11px;
+      margin-top: 18px;
+      letter-spacing: 1px;
+    }
+
+    /* Главная страница */
+
+    #invitation {
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    #invitation.visible {
+      opacity: 1;
+    }
+
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 60px 20px;
+      overflow: hidden;
+      background: var(--green);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(#1d2b20a8, #1d2b2080),
+        url("photo1.jpg") center/cover;
+      filter: brightness(.85);
+      transform: scale(1.03);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+    }
+
+    .hero-label {
+      font-size: 10px;
+      letter-spacing: 5px;
+      color: #e7d7b6;
+      margin-bottom: 35px;
+    }
+
+    .hero-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(48px, 12vw, 80px);
+      font-weight: 400;
+      line-height: .95;
+    }
+
+    .hero-heart {
+      color: #d6b8a3;
+      font-size: 24px;
+      margin: 25px 0;
+    }
+
+    .hero-date {
+      font-size: 11px;
+      letter-spacing: 4px;
+      margin-top: 30px;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 30px;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: #f5ead8;
+    }
+
+    /* Фото-фон */
+
+    .photo-section {
+      background: var(--cream);
+      padding: 25px 15px 60px;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .photo-grid img {
+      display: block;
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 2px;
+      background: #ded5c5;
+    }
+
+    .photo-grid img:nth-child(2),
+    .photo-grid img:nth-child(5) {
+      margin-top: 30px;
+    }
+
+    /* Текст приглашения */
+
+    .invitation-text {
+      background: #f1e9dc;
+      position: relative;
+    }
+
+    .invitation-text::before,
+    .invitation-text::after {
+      content: "✦";
+      display: block;
+      color: var(--gold);
+      font-size: 22px;
+      margin: 25px auto;
+    }
+
+    .invitation-copy {
+      max-width: 520px;
+      margin: 0 auto;
+      font-size: 14px;
+      line-height: 2.1;
+      font-weight: 300;
+    }
+
+    .invitation-copy strong {
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    /* Дата и место */
+
+    .details {
+      background: var(--green);
+      color: var(--cream);
+    }
+
+    .details .eyebrow {
+      color: #d7bf91;
+    }
+
+    .details .section-title {
+      color: #f7f0e5;
+    }
+
+    .detail-line {
+      width: 50px;
+      height: 1px;
+      background: var(--gold);
+      margin: 25px auto;
+    }
+
+    .detail-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: #d7bf91;
+      margin-bottom: 12px;
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 29px;
+      margin-bottom: 30px;
+    }
+
+    .detail-address {
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* Обратный отсчёт */
+
+    .countdown {
+      background: #eee4d5;
+    }
+
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 35px;
+    }
+
+    .countdown-item {
+      min-width: 65px;
+      padding: 20px 8px;
+      background: #fffaf2;
+      border: 1px solid #e0d4c1;
+    }
+
+    .countdown-number {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      color: var(--burgundy);
+    }
+
+    .countdown-label {
+      font-size: 9px;
+      color: #776c5e;
+      margin-top: 8px;
+      display: block;
+    }
+
+    /* Музыка и календарь */
+
+    .actions {
+      background: var(--cream);
+    }
+
+    .action-button {
+      display: block;
+      width: min(100%, 330px);
+      margin: 12px auto;
+      padding: 17px 20px;
+      border: 1px solid var(--green);
+      background: transparent;
+      color: var(--green);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: all .3s ease;
+    }
+
+    .action-button:hover {
+      background: var(--green);
+      color: white;
+    }
+
+    /* Фотографии */
+
+    .gallery {
+      background: #e8dfd1;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      display: block;
+      background: #d7cbb8;
+    }
+
+    .gallery-grid img:nth-child(3) {
+      grid-column: 1 / -1;
+      height: 350px;
+    }
+
+    /* Подвал */
+
+    footer {
+      background: var(--green);
+      color: #f7f0e5;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    footer .footer-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    footer p {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #d7bf91;
+    }
+
+    /* Адаптация для телефона */
+
+    @media (max-width: 480px) {
+      .section {
+        padding: 60px 20px;
+      }
+
+      .photo-grid img {
+        height: 200px;
+      }
+
+      .gallery-grid img {
+        height: 220px;
+      }
+
+      .gallery-grid img:nth-child(3) {
+        height: 280px;
+      }
+
+      .countdown-grid {
+        gap: 6px;
+      }
+
+      .countdown-item {
+        min-width: 0;
+        flex: 1;
+        padding: 15px 4px;
+      }
+
+      .countdown-number {
+        font-size: 28px;
+      }
+
+      .countdown-label {
+        font-size: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- КОНВЕРТ -->
+
+  <div class="envelope-screen" id="envelopeScreen">
+
+    <div class="envelope-top">
+      <p class="small">СИЗДЕР ҮЧҮН ӨЗГӨЧӨ КҮН</p>
+      <h1>Боркош & Канымая</h1>
+      <div class="heart">♡</div>
+    </div>
+
+    <div class="envelope" id="envelope">
+      <div class="envelope-back"></div>
+
+      <div class="envelope-letter">
+        <span class="letter-small">СҮЙҮҮ МЕНЕН</span>
+        <span class="letter-names">Боркош</span>
+        <span class="letter-heart">♥</span>
+        <span class="letter-names">Канымая</span>
+      </div>
+
+      <div class="envelope-front"></div>
+      <div class="envelope-flap"></div>
+
+      <div class="envelope-seal">B</div>
+    </div>
+
+    <button class="open-button" id="openButton">
+      ЧАКЫРУУНУ АЧУУ
+    </button>
+
+    <p class="envelope-hint">Чакырууну ачуу үчүн басыңыз</p>
+  </div>
+
+
+  <!-- ЧАКЫРУУНУН НЕГИЗГИ БЕТИ -->
+
+  <main id="invitation">
+
+    <!-- Башкы сүрөт -->
+
+    <section class="hero">
+      <div class="hero-content">
+        <p class="hero-label">ТОЙГО ЧАКЫРУУ</p>
+
+        <h1 class="hero-names">
+          Боркош
+          <br>
+          <span style="font-size:.65em; color:#d7bf91;">&</span>
+          <br>
+          Канымая
+        </h1>
+
+        <div class="hero-heart">♡</div>
+
+        <p class="hero-label">
+          СИЗДЕРДИ ТОЙГО ЧАКЫРАБЫЗ
+        </p>
+
+        <p class="hero-date">
+          15 · 12 · 2026
+        </p>
+      </div>
+
+      <div class="hero-scroll">ТӨМӨНГӨ ЖЫЛДЫРЫҢЫЗ ↓</div>
+    </section>
+
+
+    <!-- СҮРӨТТӨР ФОН КАТАРЫ -->
+
+    <section class="photo-section">
+      <div class="photo-grid">
+        <img src="photo1.jpg" alt="Боркош жана Канымая">
+        <img src="photo2.jpg" alt="Тойдон сүрөт">
+        <img src="photo3.jpg" alt="Тойдон сүрөт">
+        <img src="photo4.jpg" alt="Тойдон сүрөт">
+        <img src="photo5.jpg" alt="Тойдон сүрөт">
+        <img src="photo6.jpg" alt="Тойдон сүрөт">
+      </div>
+    </section>
+
+
+    <!-- КЫРГЫЗЧА ЧАКЫРУУ -->
+
+    <section class="section invitation-text">
+      <p class="eyebrow">УРМАТТУУ КОНОКТОР!</p>
+
+      <h2 class="section-title">
+        Сиздерди күтөбүз
+      </h2>
+
+      <div class="invitation-copy">
+        <p>
+          Сиздерди бүгүнкү эки жаштын үйлөнүү үлпөт тоюна
+          чын жүрөктөн чакырабыз!
+        </p>
+
+        <br>
+
+        <p>
+          Кубанычыбызды тең бөлүшүп, ак тилектериңиздер менен
+          бизди колдоп кетиңиздер!
+        </p>
+
+        <br>
+
+        <p>
+          <strong>Сиздерди күтөбүз! ❤️</strong>
+        </p>
+      </div>
+
+      <div class="ornament">✦</div>
+    </section>
+
+
+    <!-- ДАТА, УБАКЫТ, АДРЕС -->
+
+    <section class="section details">
+      <p class="eyebrow">БИЗДИН ТОЙ</p>
+
+      <h2 class="section-title">
+        Тойго чакыруу
+      </h2>
+
+      <div class="detail-line"></div>
+
+      <p class="detail-label">КҮНҮ</p>
+      <p class="detail-value">15-декабрь, 2026-жыл</p>
+
+      <p class="detail-label">УБАКТЫСЫ</p>
+      <p class="detail-value">17:00</p>
+
+      <div class="detail-line"></div>
+
+      <p class="detail-label">ТОЙКАНА</p>
+      <p class="detail-value">«Раъно»</p>
+
+      <p class="detail-address">
+        Тойкана «Раъно»
+      </p>
+
+      <div class="ornament">♡</div>
+
+      <p class="detail-label">ТОЙ ЭЭЛЕРИ</p>
+      <p class="detail-value">Бахтияр & Сайда</p>
+    </section>
+
+
+    <!-- АРТКА САНОО -->
+
+    <section class="section countdown">
+      <p class="eyebrow">КҮТҮҮДӨБҮЗ</p>
+
+      <h2 class="section-title">
+        Тойго чейин
+      </h2>
+
+      <p style="font-size:12px; color:#776c5e;">
+        Биздин кубанычтуу күнүбүзгө аз калды
+      </p>
+
+      <div class="countdown-grid">
+
+        <div class="countdown-item">
+          <span class="countdown-number" id="days">00</span>
+          <span class="countdown-label">КҮН</span>
+        </div>
+
+        <div class="countdown-item">
+          <span class="countdown-number" id="hours">00</span>
+          <span class="countdown-label">СААТ</span>
+        </div>
+
+        <div class="countdown-item">
+          <span class="countdown-number" id="minutes">00</span>
+          <span class="countdown-label">МҮНӨТ</span>
+        </div>
+
+        <div class="countdown-item">
+          <span class="countdown-number" id="seconds">00</span>
+          <span class="countdown-label">СЕКУНД</span>
+        </div>
+
+      </div>
+
+      <p id="countdownMessage"
+         style="margin-top:25px; font-size:12px; color:#713b45;">
+      </p>
+    </section>
+
+
+    <!-- МУЗЫКА ЖАНА КАЛЕНДАРЬ -->
+
+    <section class="section actions">
+      <p class="eyebrow">ЭСТЕ САКТАҢЫЗ</p>
+
+      <h2 class="section-title">
+        Өзгөчө күн
+      </h2>
+
+      <p style="font-size:12px; line-height:1.8; max-width:350px; margin:0 auto 25px;">
+        Бул күндү биз менен бирге белгилеңиз.
+        Сиздерди чыдамсыздык менен күтөбүз!
+      </p>
+
+      <button class="action-button" id="musicButton">
+        ♫ Музыканы күйгүзүү
+      </button>
+
+      <button class="action-button" id="calendarButton">
+        ♡ Календарга кошуу
+      </button>
+
+      <audio id="weddingMusic" src="music.mp3" loop></audio>
+    </section>
+
+
+    <!-- ФОТО ГАЛЕРЕЯ -->
+
+    <section class="section gallery">
+      <p class="eyebrow">БИЗДИН КУБАНЫЧЫБЫЗ</p>
+
+      <h2 class="section-title">
+        Эсте калар күн
+      </h2>
+
+      <div class="gallery-grid">
+        <img src="photo1.jpg" alt="Боркош жана Канымая">
+        <img src="photo2.jpg" alt="Боркош жана Канымая">
+        <img src="photo3.jpg" alt="Боркош жана Канымая">
+        <img src="photo4.jpg" alt="Боркош жана Канымая">
+        <img src="photo5.jpg" alt="Боркош жана Канымая">
+        <img src="photo6.jpg" alt="Боркош жана Канымая">
+      </div>
+    </section>
+
+
+    <!-- АЯГЫ -->
+
+    <footer>
+      <div class="footer-names">
+        Боркош & Канымая
+      </div>
+
+      <p>15 · 12 · 2026</p>
+
+      <div style="margin-top:25px; color:#d7bf91;">
+        СИЗДЕРДИ КҮТӨБҮЗ ❤️
+      </div>
+    </footer>
+
+  </main>
+
+
+  <script>
+    // Конвертти ачуу
+
+    const envelopeScreen = document.getElementById("envelopeScreen");
+    const envelope = document.getElementById("envelope");
+    const openButton = document.getElementById("openButton");
+    const invitation = document.getElementById("invitation");
+
+    openButton.addEventListener("click", function () {
+      envelope.classList.add("open");
+
+      setTimeout(function () {
+        envelopeScreen.classList.add("closed");
+        invitation.classList.add("visible");
+
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      }, 1100);
+    });
+
+
+    // Артка саноо
+    // Бишкек убактысы: UTC+6
+
+    const weddingDate = new Date("2026-12-15T17:00:00+06:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      if (distance <= 0) {
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+
+        document.getElementById("countdownMessage").textContent =
+          "Бүгүн биздин өзгөчө күнүбүз! ❤️";
+
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((distance / (1000 * 60)) % 60);
+      const seconds = Math.floor((distance / 1000) % 60);
+
+      document.getElementById("days").textContent =
+        String(days).padStart(2, "0");
+
+      document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+      document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+      document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+
+    // Музыканы күйгүзүү жана өчүрүү
+
+    const music = document.getElementById("weddingMusic");
+    const musicButton = document.getElementById("musicButton");
+
+    musicButton.addEventListener("click", async function () {
+      if (music.paused) {
+        try {
+          await music.play();
+          musicButton.textContent = "♫ Музыканы өчүрүү";
+        } catch (error) {
+          musicButton.textContent = "Музыка ачылган жок";
+        }
+      } else {
+        music.pause();
+        musicButton.textContent = "♫ Музыканы күйгүзүү";
+      }
+    });
+
+
+    // Календарга кошуу
+
+    document.getElementById("calendarButton").addEventListener("click", function () {
+      const event = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Borkosh and Kanayma//Wedding//KY",
+        "BEGIN:VEVENT",
+        "UID:borkosh-kanayma-wedding-20261215@example.com",
+        "DTSTAMP:20261202T000000Z",
+        "DTSTART:20261215T110000Z",
+        "DTEND:20261215T150000Z",
+        "SUMMARY:Боркош & Канымая — Үйлөнүү үлпөт тою",
+        "LOCATION:Тойкана «Раъно»",
+        "DESCRIPTION:Бахтияр & Сайда. Сиздерди күтөбүз!",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([event], {
+        type: "text/calendar;charset=utf-8"
+      });
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "Borkosh-Kanayma-Wedding.ics";
+
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      URL.revokeObjectURL(url);
+    });
+  </script>
+
+</body>
+</html>
