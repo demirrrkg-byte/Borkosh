@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ky">
 <head>
@@ -8,7 +9,7 @@
   <title>Боркош & Канымая | Тойго чакыруу</title>
 
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap');
 
     :root {
       --green: #263b2d;
@@ -41,8 +42,6 @@
       cursor: pointer;
     }
 
-    /* Общие стили */
-
     .section {
       padding: 75px 20px;
       text-align: center;
@@ -51,7 +50,6 @@
     .eyebrow {
       font-size: 10px;
       letter-spacing: 4px;
-      text-transform: uppercase;
       color: var(--burgundy);
       margin-bottom: 18px;
     }
@@ -70,7 +68,7 @@
       margin: 25px 0;
     }
 
-    /* Конверт */
+    /* КОНВЕРТ */
 
     .envelope-screen {
       position: fixed;
@@ -81,7 +79,8 @@
       align-items: center;
       justify-content: center;
       background:
-        radial-gradient(ellipse at center, #405440 0%, #263b2d 65%, #17251c 100%);
+        radial-gradient(ellipse at center,
+        #405440 0%, #263b2d 65%, #17251c 100%);
       padding: 25px;
       transition: opacity 1s ease, visibility 1s ease;
     }
@@ -150,18 +149,18 @@
       padding: 15px;
     }
 
-    .envelope-letter .letter-small {
+    .letter-small {
       font-size: 9px;
       letter-spacing: 3px;
       margin-bottom: 15px;
     }
 
-    .envelope-letter .letter-names {
+    .letter-names {
       font-family: 'Cormorant Garamond', serif;
       font-size: 30px;
     }
 
-    .envelope-letter .letter-heart {
+    .letter-heart {
       color: var(--burgundy);
       margin: 12px 0;
     }
@@ -219,7 +218,6 @@
       padding: 16px 30px;
       font-size: 11px;
       letter-spacing: 3px;
-      text-transform: uppercase;
       transition: background .3s ease;
     }
 
@@ -231,22 +229,23 @@
       color: #d8cbb7;
       font-size: 11px;
       margin-top: 18px;
-      letter-spacing: 1px;
     }
 
-    /* Главная страница */
+    /* БАШКЫ БЕТ */
 
     #invitation {
       opacity: 0;
+      visibility: hidden;
       transition: opacity 1s ease;
     }
 
     #invitation.visible {
       opacity: 1;
+      visibility: visible;
     }
 
     .hero {
-      min-height: 100vh;
+      min-height: 100svh;
       position: relative;
       display: flex;
       flex-direction: column;
@@ -265,7 +264,7 @@
       inset: 0;
       background:
         linear-gradient(#1d2b20a8, #1d2b2080),
-        url("photo1.jpg") center/cover;
+        url("IMG_7007.jpeg") center/cover;
       filter: brightness(.85);
       transform: scale(1.03);
     }
@@ -310,7 +309,7 @@
       color: #f5ead8;
     }
 
-    /* Фото-фон */
+    /* СҮРӨТТӨР ФОН КАТАРЫ */
 
     .photo-section {
       background: var(--cream);
@@ -339,20 +338,11 @@
       margin-top: 30px;
     }
 
-    /* Текст приглашения */
+    /* ЧАКЫРУУ ТЕКСТИ */
 
     .invitation-text {
       background: #f1e9dc;
       position: relative;
-    }
-
-    .invitation-text::before,
-    .invitation-text::after {
-      content: "✦";
-      display: block;
-      color: var(--gold);
-      font-size: 22px;
-      margin: 25px auto;
     }
 
     .invitation-copy {
@@ -368,7 +358,7 @@
       color: var(--green);
     }
 
-    /* Дата и место */
+    /* ДАТА ЖАНА ЖАЙ */
 
     .details {
       background: var(--green);
@@ -408,7 +398,7 @@
       line-height: 1.8;
     }
 
-    /* Обратный отсчёт */
+    /* АРТКА САНОО */
 
     .countdown {
       background: #eee4d5;
@@ -442,7 +432,7 @@
       display: block;
     }
 
-    /* Музыка и календарь */
+    /* МУЗЫКА ЖАНА КАЛЕНДАРЬ */
 
     .actions {
       background: var(--cream);
@@ -458,7 +448,6 @@
       color: var(--green);
       font-size: 11px;
       letter-spacing: 2px;
-      text-transform: uppercase;
       transition: all .3s ease;
     }
 
@@ -467,7 +456,7 @@
       color: white;
     }
 
-    /* Фотографии */
+    /* ФОТО ГАЛЕРЕЯ */
 
     .gallery {
       background: #e8dfd1;
@@ -494,7 +483,7 @@
       height: 350px;
     }
 
-    /* Подвал */
+    /* АЯГЫ */
 
     footer {
       background: var(--green);
@@ -503,7 +492,7 @@
       padding: 60px 20px;
     }
 
-    footer .footer-names {
+    .footer-names {
       font-family: 'Cormorant Garamond', serif;
       font-size: 38px;
       margin-bottom: 15px;
@@ -514,8 +503,6 @@
       letter-spacing: 2px;
       color: #d7bf91;
     }
-
-    /* Адаптация для телефона */
 
     @media (max-width: 480px) {
       .section {
@@ -586,7 +573,6 @@
 
       <div class="envelope-front"></div>
       <div class="envelope-flap"></div>
-
       <div class="envelope-seal">B</div>
     </div>
 
@@ -594,15 +580,16 @@
       ЧАКЫРУУНУ АЧУУ
     </button>
 
-    <p class="envelope-hint">Чакырууну ачуу үчүн басыңыз</p>
+    <p class="envelope-hint">
+      Чакырууну ачуу үчүн басыңыз
+    </p>
   </div>
-
 
   <!-- ЧАКЫРУУНУН НЕГИЗГИ БЕТИ -->
 
   <main id="invitation">
 
-    <!-- Башкы сүрөт -->
+    <!-- БАШКЫ СҮРӨТ -->
 
     <section class="hero">
       <div class="hero-content">
@@ -622,41 +609,35 @@
           СИЗДЕРДИ ТОЙГО ЧАКЫРАБЫЗ
         </p>
 
-        <p class="hero-date">
-          15 · 12 · 2026
-        </p>
+        <p class="hero-date">15 · 12 · 2026</p>
       </div>
 
       <div class="hero-scroll">ТӨМӨНГӨ ЖЫЛДЫРЫҢЫЗ ↓</div>
     </section>
 
-
-    <!-- СҮРӨТТӨР ФОН КАТАРЫ -->
+    <!-- 6 СҮРӨТ ФОН КАТАРЫ -->
 
     <section class="photo-section">
       <div class="photo-grid">
-        <img src="photo1.jpg" alt="Боркош жана Канымая">
-        <img src="photo2.jpg" alt="Тойдон сүрөт">
-        <img src="photo3.jpg" alt="Тойдон сүрөт">
-        <img src="photo4.jpg" alt="Тойдон сүрөт">
-        <img src="photo5.jpg" alt="Тойдон сүрөт">
-        <img src="photo6.jpg" alt="Тойдон сүрөт">
+        <img src="IMG_7007.jpeg" alt="Тойго арналган сүрөт 1">
+        <img src="IMG_7008.jpeg" alt="Тойго арналган сүрөт 2">
+        <img src="IMG_7009.jpeg" alt="Тойго арналган сүрөт 3">
+        <img src="IMG_7010.jpeg" alt="Тойго арналган сүрөт 4">
+        <img src="IMG_7011.jpeg" alt="Тойго арналган сүрөт 5">
+        <img src="IMG_7014.jpeg" alt="Тойго арналган сүрөт 6">
       </div>
     </section>
-
 
     <!-- КЫРГЫЗЧА ЧАКЫРУУ -->
 
     <section class="section invitation-text">
       <p class="eyebrow">УРМАТТУУ КОНОКТОР!</p>
 
-      <h2 class="section-title">
-        Сиздерди күтөбүз
-      </h2>
+      <h2 class="section-title">Сиздерди күтөбүз</h2>
 
       <div class="invitation-copy">
         <p>
-          Сиздерди бүгүнкү эки жаштын үйлөнүү үлпөт тоюна
+          Сиздерди эки жаштын үйлөнүү үлпөт тоюна
           чын жүрөктөн чакырабыз!
         </p>
 
@@ -677,15 +658,12 @@
       <div class="ornament">✦</div>
     </section>
 
-
     <!-- ДАТА, УБАКЫТ, АДРЕС -->
 
     <section class="section details">
       <p class="eyebrow">БИЗДИН ТОЙ</p>
 
-      <h2 class="section-title">
-        Тойго чакыруу
-      </h2>
+      <h2 class="section-title">Тойго чакыруу</h2>
 
       <div class="detail-line"></div>
 
@@ -700,9 +678,7 @@
       <p class="detail-label">ТОЙКАНА</p>
       <p class="detail-value">«Раъно»</p>
 
-      <p class="detail-address">
-        Тойкана «Раъно»
-      </p>
+      <p class="detail-address">Тойкана «Раъно»</p>
 
       <div class="ornament">♡</div>
 
@@ -710,15 +686,12 @@
       <p class="detail-value">Бахтияр & Сайда</p>
     </section>
 
-
     <!-- АРТКА САНОО -->
 
     <section class="section countdown">
       <p class="eyebrow">КҮТҮҮДӨБҮЗ</p>
 
-      <h2 class="section-title">
-        Тойго чейин
-      </h2>
+      <h2 class="section-title">Тойго чейин</h2>
 
       <p style="font-size:12px; color:#776c5e;">
         Биздин кубанычтуу күнүбүзгө аз калды
@@ -753,15 +726,12 @@
       </p>
     </section>
 
-
     <!-- МУЗЫКА ЖАНА КАЛЕНДАРЬ -->
 
     <section class="section actions">
       <p class="eyebrow">ЭСТЕ САКТАҢЫЗ</p>
 
-      <h2 class="section-title">
-        Өзгөчө күн
-      </h2>
+      <h2 class="section-title">Өзгөчө күн</h2>
 
       <p style="font-size:12px; line-height:1.8; max-width:350px; margin:0 auto 25px;">
         Бул күндү биз менен бирге белгилеңиз.
@@ -776,36 +746,35 @@
         ♡ Календарга кошуу
       </button>
 
-      <audio id="weddingMusic" src="music.mp3" loop></audio>
+      <audio
+        id="weddingMusic"
+        src="jax-0214-zach-kn.mp3"
+        loop
+        preload="none">
+      </audio>
     </section>
-
 
     <!-- ФОТО ГАЛЕРЕЯ -->
 
     <section class="section gallery">
-      <p class="eyebrow">БИЗДИН КУБАНЫЧЫБЫЗ</p>
+      <p class="eyebrow">ӨЗГӨЧӨ КҮН</p>
 
-      <h2 class="section-title">
-        Эсте калар күн
-      </h2>
+      <h2 class="section-title">Эсте калар күн</h2>
 
       <div class="gallery-grid">
-        <img src="photo1.jpg" alt="Боркош жана Канымая">
-        <img src="photo2.jpg" alt="Боркош жана Канымая">
-        <img src="photo3.jpg" alt="Боркош жана Канымая">
-        <img src="photo4.jpg" alt="Боркош жана Канымая">
-        <img src="photo5.jpg" alt="Боркош жана Канымая">
-        <img src="photo6.jpg" alt="Боркош жана Канымая">
+        <img src="IMG_7007.jpeg" alt="Сүрөт 1">
+        <img src="IMG_7008.jpeg" alt="Сүрөт 2">
+        <img src="IMG_7009.jpeg" alt="Сүрөт 3">
+        <img src="IMG_7010.jpeg" alt="Сүрөт 4">
+        <img src="IMG_7011.jpeg" alt="Сүрөт 5">
+        <img src="IMG_7014.jpeg" alt="Сүрөт 6">
       </div>
     </section>
-
 
     <!-- АЯГЫ -->
 
     <footer>
-      <div class="footer-names">
-        Боркош & Канымая
-      </div>
+      <div class="footer-names">Боркош & Канымая</div>
 
       <p>15 · 12 · 2026</p>
 
@@ -816,14 +785,20 @@
 
   </main>
 
-
   <script>
-    // Конвертти ачуу
+    // КОНВЕРТТИ АЧУУ
 
-    const envelopeScreen = document.getElementById("envelopeScreen");
-    const envelope = document.getElementById("envelope");
-    const openButton = document.getElementById("openButton");
-    const invitation = document.getElementById("invitation");
+    const envelopeScreen =
+      document.getElementById("envelopeScreen");
+
+    const envelope =
+      document.getElementById("envelope");
+
+    const openButton =
+      document.getElementById("openButton");
+
+    const invitation =
+      document.getElementById("invitation");
 
     openButton.addEventListener("click", function () {
       envelope.classList.add("open");
@@ -840,10 +815,11 @@
     });
 
 
-    // Артка саноо
+    // АРТКА САНОО
     // Бишкек убактысы: UTC+6
 
-    const weddingDate = new Date("2026-12-15T17:00:00+06:00").getTime();
+    const weddingDate =
+      new Date("2026-12-15T17:00:00+06:00").getTime();
 
     function updateCountdown() {
       const now = new Date().getTime();
@@ -861,10 +837,21 @@
         return;
       }
 
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((distance / (1000 * 60)) % 60);
-      const seconds = Math.floor((distance / 1000) % 60);
+      const days = Math.floor(
+        distance / (1000 * 60 * 60 * 24)
+      );
+
+      const hours = Math.floor(
+        (distance / (1000 * 60 * 60)) % 24
+      );
+
+      const minutes = Math.floor(
+        (distance / (1000 * 60)) % 60
+      );
+
+      const seconds = Math.floor(
+        (distance / 1000) % 60
+      );
 
       document.getElementById("days").textContent =
         String(days).padStart(2, "0");
@@ -883,10 +870,13 @@
     setInterval(updateCountdown, 1000);
 
 
-    // Музыканы күйгүзүү жана өчүрүү
+    // МУЗЫКАНЫ КҮЙГҮЗҮҮ ЖАНА ӨЧҮРҮҮ
 
-    const music = document.getElementById("weddingMusic");
-    const musicButton = document.getElementById("musicButton");
+    const music =
+      document.getElementById("weddingMusic");
+
+    const musicButton =
+      document.getElementById("musicButton");
 
     musicButton.addEventListener("click", async function () {
       if (music.paused) {
@@ -903,41 +893,44 @@
     });
 
 
-    // Календарга кошуу
+    // КАЛЕНДАРГА КОШУУ
 
-    document.getElementById("calendarButton").addEventListener("click", function () {
-      const event = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//Borkosh and Kanayma//Wedding//KY",
-        "BEGIN:VEVENT",
-        "UID:borkosh-kanayma-wedding-20261215@example.com",
-        "DTSTAMP:20261202T000000Z",
-        "DTSTART:20261215T110000Z",
-        "DTEND:20261215T150000Z",
-        "SUMMARY:Боркош & Канымая — Үйлөнүү үлпөт тою",
-        "LOCATION:Тойкана «Раъно»",
-        "DESCRIPTION:Бахтияр & Сайда. Сиздерди күтөбүз!",
-        "END:VEVENT",
-        "END:VCALENDAR"
-      ].join("\r\n");
+    document.getElementById("calendarButton")
+      .addEventListener("click", function () {
 
-      const blob = new Blob([event], {
-        type: "text/calendar;charset=utf-8"
+        const event = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Borkosh and Kanayma//Wedding//KY",
+          "CALSCALE:GREGORIAN",
+          "BEGIN:VEVENT",
+          "UID:borkosh-kanayma-wedding-20261215@example.com",
+          "DTSTAMP:20261202T000000Z",
+          "DTSTART:20261215T110000Z",
+          "DTEND:20261215T150000Z",
+          "SUMMARY:Боркош & Канымая — Үйлөнүү үлпөт тою",
+          "LOCATION:Тойкана «Раъно»",
+          "DESCRIPTION:Бахтияр & Сайда. Сиздерди күтөбүз!",
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].join("\r\n");
+
+        const blob = new Blob([event], {
+          type: "text/calendar;charset=utf-8"
+        });
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "Borkosh-Kanayma-Wedding.ics";
+
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        URL.revokeObjectURL(url);
       });
-
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-
-      link.href = url;
-      link.download = "Borkosh-Kanayma-Wedding.ics";
-
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-
-      URL.revokeObjectURL(url);
-    });
   </script>
 
 </body>
