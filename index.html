@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ky">
 <head>
@@ -197,7 +198,7 @@ button {
 }
 
 .hero {
-  min-height: 100vh;
+  min-height: 100svh;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -216,7 +217,7 @@ button {
   inset: 0;
   background:
     linear-gradient(#1d2b2080, #1d2b2090),
-    url("IMG_7007.jpeg") center/cover;
+    url("IMG_7008.jpeg") center/cover;
   filter: brightness(.85);
   transform: scale(1.03);
 }
@@ -283,10 +284,11 @@ button {
   background: #ded5c5;
 }
 
-.photo-grid img:nth-child(2),
-.photo-grid img:nth-child(5) {
+.photo-grid img:nth-child(2) {
   margin-top: 25px;
 }
+
+/* ЧАКЫРУУ */
 
 .section {
   padding: 70px 20px;
@@ -322,6 +324,8 @@ button {
 .invitation-copy strong {
   color: var(--green);
 }
+
+/* ТОЙДУН МААЛЫМАТЫ */
 
 .details {
   background: var(--green);
@@ -446,6 +450,8 @@ footer p {
   color: #d7bf91;
 }
 
+/* ТЕЛЕФОН ҮЧҮН */
+
 @media (max-width: 480px) {
   .photo-grid img {
     height: 200px;
@@ -522,7 +528,7 @@ footer p {
 
   <section class="hero">
     <div class="hero-content">
-      <p class="hero-label">ТОЙГО ЧАКЫРУУ</p>
+      <p class="hero-label">ҮЙЛӨНҮҮ ҮЛПӨТ ТОЮНА<br>ЧАКЫРУУ</p>
 
       <h1 class="hero-names">
         Боркош
@@ -544,18 +550,16 @@ footer p {
     <div class="hero-scroll">ТӨМӨНГӨ ЖЫЛДЫРЫҢЫЗ ↓</div>
   </section>
 
-  <!-- ФОТОЛОР ЖӨН ГАНА ФОН ЖАНА ГАЛЕРЕЯ -->
+  <!-- СҮРӨТТӨР -->
 
   <section class="photo-section">
     <div class="photo-grid">
-      <img src="IMG_7007.jpeg" alt="Сүрөт">
-      <img src="IMG_7008.jpeg" alt="Сүрөт">
-      <img src="IMG_7009.jpeg" alt="Сүрөт">
-      <img src="IMG_7010.jpeg" alt="Сүрөт">
-      <img src="IMG_7011.jpeg" alt="Сүрөт">
-      <img src="IMG_7014.jpeg" alt="Сүрөт">
+      <img src="IMG_7008.jpeg" alt="Боркош жана Канымай">
+      <img src="IMG_7014.jpeg" alt="Боркош жана Канымай">
     </div>
   </section>
+
+  <!-- ЧАКЫРУУ ТЕКСТИ -->
 
   <section class="section invitation-text">
     <p class="eyebrow">УРМАТТУУ КОНОКТОР!</p>
@@ -580,6 +584,8 @@ footer p {
       <p><strong>Сиздерди күтөбүз! ❤️</strong></p>
     </div>
   </section>
+
+  <!-- ТОЙДУН МААЛЫМАТЫ -->
 
   <section class="section details">
     <p class="eyebrow">БИЗДИН ТОЙ</p>
@@ -606,6 +612,8 @@ footer p {
     <p class="detail-label">ТОЙ ЭЭЛЕРИ</p>
     <p class="detail-value">Бахтияр & Сайда</p>
   </section>
+
+  <!-- АРТКА САНОО -->
 
   <section class="section countdown">
     <p class="eyebrow">КҮТҮҮДӨБҮЗ</p>
@@ -641,6 +649,8 @@ footer p {
     <p id="countdownMessage" style="margin-top:25px;"></p>
   </section>
 
+  <!-- МУЗЫКА ЖАНА КАЛЕНДАРЬ -->
+
   <section class="section actions">
     <p class="eyebrow">ЭСТЕ САКТАҢЫЗ</p>
 
@@ -660,10 +670,12 @@ footer p {
     </button>
 
     <audio id="weddingMusic"
-      src="jax-0214-zach-kn.mp3"
+      src="jax-0214-zgch-kn.mp3"
       loop>
     </audio>
   </section>
+
+  <!-- ГАЛЕРЕЯ -->
 
   <section class="section gallery">
     <p class="eyebrow">БИЗДИН КУБАНЫЧЫБЫЗ</p>
@@ -671,14 +683,12 @@ footer p {
     <h2 class="section-title">Эсте калар күн</h2>
 
     <div class="gallery-grid">
-      <img src="IMG_7007.jpeg" alt="Сүрөт">
-      <img src="IMG_7008.jpeg" alt="Сүрөт">
-      <img src="IMG_7009.jpeg" alt="Сүрөт">
-      <img src="IMG_7010.jpeg" alt="Сүрөт">
-      <img src="IMG_7011.jpeg" alt="Сүрөт">
-      <img src="IMG_7014.jpeg" alt="Сүрөт">
+      <img src="IMG_7008.jpeg" alt="Боркош жана Канымай">
+      <img src="IMG_7014.jpeg" alt="Боркош жана Канымай">
     </div>
   </section>
+
+  <!-- АЯГЫ -->
 
   <footer>
     <div class="footer-names">Боркош & Канымай</div>
