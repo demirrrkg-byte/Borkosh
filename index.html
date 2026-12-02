@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ky">
 <head>
@@ -6,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#263b2d">
 
-  <title>Боркош & Канымая | Тойго чакыруу</title>
+  <title>Боркош & Канымай | Тойго чакыруу</title>
 
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap');
@@ -43,7 +42,7 @@
     }
 
     .section {
-      padding: 75px 20px;
+      padding: 70px 20px;
       text-align: center;
     }
 
@@ -51,12 +50,12 @@
       font-size: 10px;
       letter-spacing: 4px;
       color: var(--burgundy);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .section-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(35px, 8vw, 55px);
+      font-size: clamp(36px, 8vw, 55px);
       font-weight: 500;
       line-height: 1.1;
       margin-bottom: 25px;
@@ -64,7 +63,7 @@
 
     .ornament {
       color: var(--gold);
-      font-size: 22px;
+      font-size: 24px;
       margin: 25px 0;
     }
 
@@ -78,10 +77,14 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background:
-        radial-gradient(ellipse at center,
-        #405440 0%, #263b2d 65%, #17251c 100%);
       padding: 25px;
+      background:
+        radial-gradient(
+          ellipse at center,
+          #405440,
+          #263b2d 65%,
+          #17251c
+        );
       transition: opacity 1s ease, visibility 1s ease;
     }
 
@@ -92,15 +95,15 @@
     }
 
     .envelope-top {
-      color: #e7dbc4;
       text-align: center;
+      color: #e7dbc4;
       margin-bottom: 35px;
     }
 
     .envelope-top .small {
       font-size: 10px;
       letter-spacing: 4px;
-      margin-bottom: 16px;
+      margin-bottom: 15px;
     }
 
     .envelope-top h1 {
@@ -109,10 +112,10 @@
       font-weight: 500;
     }
 
-    .envelope-top .heart {
+    .envelope-heart {
       color: var(--gold);
-      margin-top: 12px;
-      font-size: 20px;
+      margin-top: 15px;
+      font-size: 24px;
     }
 
     .envelope {
@@ -137,6 +140,7 @@
       right: 8%;
       bottom: 10px;
       height: 85%;
+      padding: 15px;
       background: #fbf7ef;
       color: var(--green);
       display: flex;
@@ -146,7 +150,6 @@
       text-align: center;
       transition: transform 1s ease;
       z-index: 1;
-      padding: 15px;
     }
 
     .letter-small {
@@ -162,14 +165,20 @@
 
     .letter-heart {
       color: var(--burgundy);
-      margin: 12px 0;
+      margin: 10px 0;
     }
 
     .envelope-front {
       position: absolute;
       inset: 0;
       background: #d7c9b0;
-      clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+      clip-path: polygon(
+        0 0,
+        50% 55%,
+        100% 0,
+        100% 100%,
+        0 100%
+      );
       z-index: 2;
     }
 
@@ -218,11 +227,7 @@
       padding: 16px 30px;
       font-size: 11px;
       letter-spacing: 3px;
-      transition: background .3s ease;
-    }
-
-    .open-button:hover {
-      background: #ffffff18;
+      text-transform: uppercase;
     }
 
     .envelope-hint {
@@ -231,21 +236,19 @@
       margin-top: 18px;
     }
 
-    /* БАШКЫ БЕТ */
+    /* НЕГИЗГИ БЕТ */
 
     #invitation {
       opacity: 0;
-      visibility: hidden;
       transition: opacity 1s ease;
     }
 
     #invitation.visible {
       opacity: 1;
-      visibility: visible;
     }
 
     .hero {
-      min-height: 100svh;
+      min-height: 100vh;
       position: relative;
       display: flex;
       flex-direction: column;
@@ -263,7 +266,7 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(#1d2b20a8, #1d2b2080),
+        linear-gradient(#1d2b2099, #1d2b2080),
         url("IMG_7007.jpeg") center/cover;
       filter: brightness(.85);
       transform: scale(1.03);
@@ -279,7 +282,7 @@
       font-size: 10px;
       letter-spacing: 5px;
       color: #e7d7b6;
-      margin-bottom: 35px;
+      margin-bottom: 30px;
     }
 
     .hero-names {
@@ -291,7 +294,7 @@
 
     .hero-heart {
       color: #d6b8a3;
-      font-size: 24px;
+      font-size: 26px;
       margin: 25px 0;
     }
 
@@ -309,11 +312,11 @@
       color: #f5ead8;
     }
 
-    /* СҮРӨТТӨР ФОН КАТАРЫ */
+    /* СҮРӨТТӨР */
 
     .photo-section {
       background: var(--cream);
-      padding: 25px 15px 60px;
+      padding: 30px 15px 60px;
     }
 
     .photo-grid {
@@ -325,10 +328,10 @@
     }
 
     .photo-grid img {
-      display: block;
       width: 100%;
       height: 250px;
       object-fit: cover;
+      display: block;
       border-radius: 2px;
       background: #ded5c5;
     }
@@ -342,7 +345,6 @@
 
     .invitation-text {
       background: #f1e9dc;
-      position: relative;
     }
 
     .invitation-copy {
@@ -358,7 +360,7 @@
       color: var(--green);
     }
 
-    /* ДАТА ЖАНА ЖАЙ */
+    /* ТОЙДУН МААЛЫМАТЫ */
 
     .details {
       background: var(--green);
@@ -426,10 +428,10 @@
     }
 
     .countdown-label {
+      display: block;
       font-size: 9px;
       color: #776c5e;
       margin-top: 8px;
-      display: block;
     }
 
     /* МУЗЫКА ЖАНА КАЛЕНДАРЬ */
@@ -492,7 +494,7 @@
       padding: 60px 20px;
     }
 
-    .footer-names {
+    footer .footer-names {
       font-family: 'Cormorant Garamond', serif;
       font-size: 38px;
       margin-bottom: 15px;
@@ -557,8 +559,8 @@
 
     <div class="envelope-top">
       <p class="small">СИЗДЕР ҮЧҮН ӨЗГӨЧӨ КҮН</p>
-      <h1>Боркош & Канымая</h1>
-      <div class="heart">♡</div>
+      <h1>Боркош & Канымай</h1>
+      <div class="envelope-heart">♡</div>
     </div>
 
     <div class="envelope" id="envelope">
@@ -568,7 +570,7 @@
         <span class="letter-small">СҮЙҮҮ МЕНЕН</span>
         <span class="letter-names">Боркош</span>
         <span class="letter-heart">♥</span>
-        <span class="letter-names">Канымая</span>
+        <span class="letter-names">Канымай</span>
       </div>
 
       <div class="envelope-front"></div>
@@ -583,24 +585,26 @@
     <p class="envelope-hint">
       Чакырууну ачуу үчүн басыңыз
     </p>
+
   </div>
 
-  <!-- ЧАКЫРУУНУН НЕГИЗГИ БЕТИ -->
+
+  <!-- НЕГИЗГИ БЕТ -->
 
   <main id="invitation">
 
-    <!-- БАШКЫ СҮРӨТ -->
-
     <section class="hero">
+
       <div class="hero-content">
+
         <p class="hero-label">ТОЙГО ЧАКЫРУУ</p>
 
         <h1 class="hero-names">
           Боркош
           <br>
-          <span style="font-size:.65em; color:#d7bf91;">&</span>
+          <span style="font-size:.65em;color:#d7bf91;">&</span>
           <br>
-          Канымая
+          Канымай
         </h1>
 
         <div class="hero-heart">♡</div>
@@ -609,61 +613,89 @@
           СИЗДЕРДИ ТОЙГО ЧАКЫРАБЫЗ
         </p>
 
-        <p class="hero-date">15 · 12 · 2026</p>
+        <p class="hero-date">
+          15 · 12 · 2026
+        </p>
+
       </div>
 
-      <div class="hero-scroll">ТӨМӨНГӨ ЖЫЛДЫРЫҢЫЗ ↓</div>
+      <div class="hero-scroll">
+        ТӨМӨНГӨ ЖЫЛДЫРЫҢЫЗ ↓
+      </div>
+
     </section>
 
-    <!-- 6 СҮРӨТ ФОН КАТАРЫ -->
+
+    <!-- АЛТЫ СҮРӨТ ФОН КАТАРЫ -->
 
     <section class="photo-section">
+
       <div class="photo-grid">
-        <img src="IMG_7007.jpeg" alt="Тойго арналган сүрөт 1">
-        <img src="IMG_7008.jpeg" alt="Тойго арналган сүрөт 2">
-        <img src="IMG_7009.jpeg" alt="Тойго арналган сүрөт 3">
-        <img src="IMG_7010.jpeg" alt="Тойго арналган сүрөт 4">
-        <img src="IMG_7011.jpeg" alt="Тойго арналган сүрөт 5">
-        <img src="IMG_7014.jpeg" alt="Тойго арналган сүрөт 6">
+
+        <img src="IMG_7007.jpeg" alt="Боркош жана Канымай">
+        <img src="IMG_7008.jpeg" alt="Боркош жана Канымай">
+        <img src="IMG_7009.jpeg" alt="Боркош жана Канымай">
+        <img src="IMG_7010.jpeg" alt="Боркош жана Канымай">
+        <img src="IMG_7011.jpeg" alt="Боркош жана Канымай">
+        <img src="IMG_7014.jpeg" alt="Боркош жана Канымай">
+
       </div>
+
     </section>
+
 
     <!-- КЫРГЫЗЧА ЧАКЫРУУ -->
 
     <section class="section invitation-text">
-      <p class="eyebrow">УРМАТТУУ КОНОКТОР!</p>
 
-      <h2 class="section-title">Сиздерди күтөбүз</h2>
+      <p class="eyebrow">БОРКОШ & КАНЫМАЙ</p>
+
+      <h2 class="section-title">
+        Биздин өзгөчө күнүбүз
+      </h2>
 
       <div class="invitation-copy">
+
         <p>
-          Сиздерди эки жаштын үйлөнүү үлпөт тоюна
+          Урматтуу жакындарыбыз!
+        </p>
+
+        <br>
+
+        <p>
+          Сиздерди биздин үйлөнүү үлпөт тоюбузга
           чын жүрөктөн чакырабыз!
         </p>
 
         <br>
 
         <p>
-          Кубанычыбызды тең бөлүшүп, ак тилектериңиздер менен
-          бизди колдоп кетиңиздер!
+          Бул өзгөчө күнүбүздө кубанычыбызды тең бөлүшүп,
+          ак тилектериңиздер менен бизди колдоп кетиңиздер.
         </p>
 
         <br>
 
         <p>
-          <strong>Сиздерди күтөбүз! ❤️</strong>
+          <strong>Сиздерди чыдамсыздык менен күтөбүз! ❤️</strong>
         </p>
+
       </div>
 
       <div class="ornament">✦</div>
+
     </section>
 
-    <!-- ДАТА, УБАКЫТ, АДРЕС -->
+
+    <!-- ДАТА, УБАКЫТ, ТОЙКАНА -->
 
     <section class="section details">
+
       <p class="eyebrow">БИЗДИН ТОЙ</p>
 
-      <h2 class="section-title">Тойго чакыруу</h2>
+      <h2 class="section-title">
+        Тойго чакыруу
+      </h2>
 
       <div class="detail-line"></div>
 
@@ -678,22 +710,26 @@
       <p class="detail-label">ТОЙКАНА</p>
       <p class="detail-value">«Раъно»</p>
 
-      <p class="detail-address">Тойкана «Раъно»</p>
+      <p class="detail-address">
+        Тойкана «Раъно»
+      </p>
 
       <div class="ornament">♡</div>
 
-      <p class="detail-label">ТОЙ ЭЭЛЕРИ</p>
-      <p class="detail-value">Бахтияр & Сайда</p>
     </section>
+
 
     <!-- АРТКА САНОО -->
 
     <section class="section countdown">
+
       <p class="eyebrow">КҮТҮҮДӨБҮЗ</p>
 
-      <h2 class="section-title">Тойго чейин</h2>
+      <h2 class="section-title">
+        Тойго чейин
+      </h2>
 
-      <p style="font-size:12px; color:#776c5e;">
+      <p style="font-size:12px;color:#776c5e;">
         Биздин кубанычтуу күнүбүзгө аз калды
       </p>
 
@@ -722,18 +758,23 @@
       </div>
 
       <p id="countdownMessage"
-         style="margin-top:25px; font-size:12px; color:#713b45;">
+         style="margin-top:25px;font-size:12px;color:#713b45;">
       </p>
+
     </section>
+
 
     <!-- МУЗЫКА ЖАНА КАЛЕНДАРЬ -->
 
     <section class="section actions">
+
       <p class="eyebrow">ЭСТЕ САКТАҢЫЗ</p>
 
-      <h2 class="section-title">Өзгөчө күн</h2>
+      <h2 class="section-title">
+        Өзгөчө күн
+      </h2>
 
-      <p style="font-size:12px; line-height:1.8; max-width:350px; margin:0 auto 25px;">
+      <p style="font-size:12px;line-height:1.8;max-width:350px;margin:0 auto 25px;">
         Бул күндү биз менен бирге белгилеңиз.
         Сиздерди чыдамсыздык менен күтөбүз!
       </p>
@@ -746,44 +787,56 @@
         ♡ Календарга кошуу
       </button>
 
-      <audio
-        id="weddingMusic"
-        src="jax-0214-zach-kn.mp3"
-        loop
-        preload="none">
+      <audio id="weddingMusic"
+             src="jax-0214-zach-kn.mp3"
+             loop>
       </audio>
+
     </section>
+
 
     <!-- ФОТО ГАЛЕРЕЯ -->
 
     <section class="section gallery">
-      <p class="eyebrow">ӨЗГӨЧӨ КҮН</p>
 
-      <h2 class="section-title">Эсте калар күн</h2>
+      <p class="eyebrow">БИЗДИН КУБАНЫЧЫБЫЗ</p>
+
+      <h2 class="section-title">
+        Эсте калар күн
+      </h2>
 
       <div class="gallery-grid">
-        <img src="IMG_7007.jpeg" alt="Сүрөт 1">
-        <img src="IMG_7008.jpeg" alt="Сүрөт 2">
-        <img src="IMG_7009.jpeg" alt="Сүрөт 3">
-        <img src="IMG_7010.jpeg" alt="Сүрөт 4">
-        <img src="IMG_7011.jpeg" alt="Сүрөт 5">
-        <img src="IMG_7014.jpeg" alt="Сүрөт 6">
+
+        <img src="IMG_7007.jpeg" alt="Боркош жана Канымай">
+        <img src="IMG_7008.jpeg" alt="Боркош жана Канымай">
+        <img src="IMG_7009.jpeg" alt="Боркош жана Канымай">
+        <img src="IMG_7010.jpeg" alt="Боркош жана Канымай">
+        <img src="IMG_7011.jpeg" alt="Боркош жана Канымай">
+        <img src="IMG_7014.jpeg" alt="Боркош жана Канымай">
+
       </div>
+
     </section>
+
 
     <!-- АЯГЫ -->
 
     <footer>
-      <div class="footer-names">Боркош & Канымая</div>
+
+      <div class="footer-names">
+        Боркош & Канымай
+      </div>
 
       <p>15 · 12 · 2026</p>
 
-      <div style="margin-top:25px; color:#d7bf91;">
+      <div style="margin-top:25px;color:#d7bf91;">
         СИЗДЕРДИ КҮТӨБҮЗ ❤️
       </div>
+
     </footer>
 
   </main>
+
 
   <script>
     // КОНВЕРТТИ АЧУУ
@@ -801,9 +854,11 @@
       document.getElementById("invitation");
 
     openButton.addEventListener("click", function () {
+
       envelope.classList.add("open");
 
       setTimeout(function () {
+
         envelopeScreen.classList.add("closed");
         invitation.classList.add("visible");
 
@@ -811,7 +866,9 @@
           top: 0,
           behavior: "smooth"
         });
+
       }, 1100);
+
     });
 
 
@@ -822,10 +879,12 @@
       new Date("2026-12-15T17:00:00+06:00").getTime();
 
     function updateCountdown() {
+
       const now = new Date().getTime();
       const distance = weddingDate - now;
 
       if (distance <= 0) {
+
         document.getElementById("days").textContent = "00";
         document.getElementById("hours").textContent = "00";
         document.getElementById("minutes").textContent = "00";
@@ -837,21 +896,17 @@
         return;
       }
 
-      const days = Math.floor(
-        distance / (1000 * 60 * 60 * 24)
-      );
+      const days =
+        Math.floor(distance / (1000 * 60 * 60 * 24));
 
-      const hours = Math.floor(
-        (distance / (1000 * 60 * 60)) % 24
-      );
+      const hours =
+        Math.floor((distance / (1000 * 60 * 60)) % 24);
 
-      const minutes = Math.floor(
-        (distance / (1000 * 60)) % 60
-      );
+      const minutes =
+        Math.floor((distance / (1000 * 60)) % 60);
 
-      const seconds = Math.floor(
-        (distance / 1000) % 60
-      );
+      const seconds =
+        Math.floor((distance / 1000) % 60);
 
       document.getElementById("days").textContent =
         String(days).padStart(2, "0");
@@ -864,6 +919,7 @@
 
       document.getElementById("seconds").textContent =
         String(seconds).padStart(2, "0");
+
     }
 
     updateCountdown();
@@ -879,17 +935,32 @@
       document.getElementById("musicButton");
 
     musicButton.addEventListener("click", async function () {
+
       if (music.paused) {
+
         try {
+
           await music.play();
-          musicButton.textContent = "♫ Музыканы өчүрүү";
+
+          musicButton.textContent =
+            "♫ Музыканы өчүрүү";
+
         } catch (error) {
-          musicButton.textContent = "Музыка ачылган жок";
+
+          musicButton.textContent =
+            "Музыка ачылган жок";
+
         }
+
       } else {
+
         music.pause();
-        musicButton.textContent = "♫ Музыканы күйгүзүү";
+
+        musicButton.textContent =
+          "♫ Музыканы күйгүзүү";
+
       }
+
     });
 
 
@@ -899,38 +970,44 @@
       .addEventListener("click", function () {
 
         const event = [
+
           "BEGIN:VCALENDAR",
           "VERSION:2.0",
-          "PRODID:-//Borkosh and Kanayma//Wedding//KY",
+          "PRODID:-//Borkosh and Kanımay//Wedding//KY",
           "CALSCALE:GREGORIAN",
           "BEGIN:VEVENT",
-          "UID:borkosh-kanayma-wedding-20261215@example.com",
+          "UID:borkosh-kanimay-wedding-20261215@example.com",
           "DTSTAMP:20261202T000000Z",
           "DTSTART:20261215T110000Z",
           "DTEND:20261215T150000Z",
-          "SUMMARY:Боркош & Канымая — Үйлөнүү үлпөт тою",
+          "SUMMARY:Боркош & Канымай — Үйлөнүү үлпөт тою",
           "LOCATION:Тойкана «Раъно»",
-          "DESCRIPTION:Бахтияр & Сайда. Сиздерди күтөбүз!",
+          "DESCRIPTION:Боркош & Канымайдын үйлөнүү тою",
           "END:VEVENT",
           "END:VCALENDAR"
+
         ].join("\r\n");
 
-        const blob = new Blob([event], {
-          type: "text/calendar;charset=utf-8"
-        });
+        const blob = new Blob(
+          [event],
+          { type: "text/calendar;charset=utf-8" }
+        );
 
         const url = URL.createObjectURL(blob);
+
         const link = document.createElement("a");
 
         link.href = url;
-        link.download = "Borkosh-Kanayma-Wedding.ics";
+        link.download = "Borkosh-Kanimay-Wedding.ics";
 
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
 
         URL.revokeObjectURL(url);
+
       });
+
   </script>
 
 </body>
